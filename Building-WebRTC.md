@@ -7,6 +7,7 @@ See [the WebRTC build help](https://webrtc.org/native-code/development/) for the
 ## Building
 ```
 pushd src
+gclient sync
 gn gen out/Release_x86 --args="target_cpu=\"x86\" symbol_level=0 is_debug=false"
 gn gen out/Release_x64 --args="target_cpu=\"x64\" symbol_level=0 is_debug=false"
 popd
