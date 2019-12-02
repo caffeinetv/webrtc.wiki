@@ -7,15 +7,21 @@ See [the WebRTC build help](https://webrtc.org/native-code/development/) for the
 ## Building
 ```
 pushd src
-gclient sync
-gn gen out/Release_x86 --args="target_cpu=\"x86\" symbol_level=0 is_debug=false"
-gn gen out/Release_x64 --args="target_cpu=\"x64\" symbol_level=0 is_debug=false"
+CALL gclient sync
+CALL gn gen out/Debug_x86 --args="target_cpu=\"x86\" symbol_level=2 is_debug=true"
+CALL gn gen out/Debug_x64 --args="target_cpu=\"x64\" symbol_level=2 is_debug=true"
+CALL gn gen out/Release_x86 --args="target_cpu=\"x86\" symbol_level=0 is_debug=false"
+CALL gn gen out/Release_x64 --args="target_cpu=\"x86\" symbol_level=0 is_debug=false"
+START "32-Bit Debug" autoninja -C out/Debug_x86 webrtc
+START "32-Bit Release" autoninja -C out/Release_x86 webrtc
+START "64-Bit Debug" autoninja -C out/Debug_x64 webrtc
+START "64-Bit Release" autoninja -C out/Release_x64 webrtc
 popd
 ```
 
 ## Packaging
 ```
 pushd src
-7z a -y -t7z -m0=lzma2 -mx=9 -mmt1 -aoa -mfb=64 -md=32m -ms=on "../webrtc-windows.7z" out api audio base call common_audio common_video data logging media modules p2p pc resources rtc_base rtc_tools
+7z a -y -t7z -m0=lzma2 -mx=9 -mmt16 -aoa -mfb=64 -md=32m -ms=on ..\..\webrtc-windows.7z api audio base call common_audio common_video logging media modules out p2p pc rtc_base rtc_tools sdk stats system_wrappers third_party/abseil-cpp third_party/libyuv video
 popd
 ```
